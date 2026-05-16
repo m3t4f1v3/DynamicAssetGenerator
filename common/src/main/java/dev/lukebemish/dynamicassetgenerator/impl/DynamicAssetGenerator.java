@@ -36,8 +36,7 @@ public class DynamicAssetGenerator {
     public static PackMetadataSection fromCache(ResourceCache cache) {
         return new PackMetadataSection(
             Component.literal("Dynamic Asset Generator: " + cache.getName()),
-                SharedConstants.getCurrentVersion().getPackVersion(cache.getPackType()),
-            Optional.empty()
+                SharedConstants.getCurrentVersion().getPackVersion(cache.getPackType())
         );
     }
 

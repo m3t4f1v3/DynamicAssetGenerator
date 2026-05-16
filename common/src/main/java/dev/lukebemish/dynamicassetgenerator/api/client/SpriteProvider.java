@@ -160,7 +160,7 @@ public interface SpriteProvider<T extends SpriteProvider<T>> {
                     return TexSource.CODEC.encodeStart(ops, texSource).result().map(DynamicAssetGenerator.GSON_FLAT::toJson).orElse(null);
                 }
             );
-            output.add(rl, spriteResourceLoader -> {
+            output.add(rl, () -> {
                 try {
                     if (imageSupplier == null) {
                         throw new IOException("No image supplier");
@@ -196,7 +196,7 @@ public interface SpriteProvider<T extends SpriteProvider<T>> {
                     if (section != AnimationMetadataSection.EMPTY) {
                         frameSize = section.calculateFrameSize(image.getWidth(), image.getHeight());
                     }
-                    return new SpriteContents(rl, frameSize, image, new ResourceMetadata.Builder().put(AnimationMetadataSection.SERIALIZER, section).build());
+                    return new SpriteContents(rl, frameSize, image, section);
                 } catch (IOException e) {
                     DynamicAssetGenerator.LOGGER.error("Failed to generate texture for sprite source type "+getLocation()+" at "+rl+": ", e);
                     return null;

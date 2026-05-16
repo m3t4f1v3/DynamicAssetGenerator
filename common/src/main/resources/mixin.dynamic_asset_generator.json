@@ -11,7 +11,8 @@
   "client": [
     "MinecraftMixin",
     "SpriteSourcesAccessor",
-    "SpriteSourceListMixin"
+    "SpriteResourceLoaderOutputMixin",
+    "SpriteResourceLoaderMixin"
   ],
   "server": [],
   "injectors": {

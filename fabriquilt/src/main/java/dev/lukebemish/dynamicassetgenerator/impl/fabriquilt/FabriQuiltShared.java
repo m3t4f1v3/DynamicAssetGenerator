@@ -46,10 +46,9 @@ public interface FabriQuiltShared {
                 if (info.cache().getPackType() == type) {
                     var metadata = DynamicAssetGenerator.fromCache(info.cache());
                     var packInfo = new Pack.Info(
-                        metadata.description(),
-                        PackCompatibility.COMPATIBLE,
-                        FeatureFlagSet.of(),
-                        List.of()
+                        metadata.getDescription(),
+                        metadata.getPackFormat(),
+                        FeatureFlagSet.of()
                     );
                     Pack pack = Pack.create(
                         DynamicAssetGenerator.MOD_ID+'/'+info.cache().getName().toString(),
@@ -57,16 +56,12 @@ public interface FabriQuiltShared {
                         true,
                         new Pack.ResourcesSupplier() {
                             @Override
-                            public @NonNull PackResources openPrimary(@NonNull String s) {
-                                return new GeneratedPackResources(info.cache());
-                            }
-
-                            @Override
-                            public @NonNull PackResources openFull(@NonNull String s, Pack.@NonNull Info packInfo) {
+                            public @NonNull PackResources open(@NonNull String s) {
                                 return new GeneratedPackResources(info.cache());
                             }
                         },
                         packInfo,
+                        type,
                         info.position(),
                         true,
                         PackSource.DEFAULT
